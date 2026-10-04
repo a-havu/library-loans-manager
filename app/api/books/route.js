@@ -1,16 +1,5 @@
 import { NextResponse } from 'next/server';
 
-// GET /api/books - List all books
-export async function GET() {
-  try {
-    // Replace with your actual database call
-    const books = await db.query('SELECT * FROM books');
-    return NextResponse.json(books.rows);
-  } catch (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
-  }
-}
-
 // POST /api/books - Add a new book
 export async function POST(request) {
   try {

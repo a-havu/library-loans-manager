@@ -9,12 +9,14 @@ export default function BookCard({book}: {book: any}) {
 
     return(
         <div className="flex flex-col items-center bg-[#6F0F8C] w-full md:w-60 md:h-55 rounded-2xl shadow-md mt-4 p-5">
-            <p className="text-xl font-bold mb-3">{book.title}</p>
-            <p>You're on page {book.current_page ? book.current_page : 0} / {book.total_pages}</p>
-            <p>Today you should read:</p>
-            <p className="font-bold mt-1"> {todaysPages} pages!</p>
+            <p className="text-md font-bold mb-3">{book.title}</p>
+            <p className="text-sm">You're on page {book.current_page ? book.current_page : 0} / {book.total_pages}</p>
+            <p className="text-sm">Today you should read:</p>
+            <p className="font-bold mt-1 text-sm"> {todaysPages} pages!</p>
             <UpdateDelete
             book={book} />
+            <p className="text-sm">Library return date:</p> 
+            <p className="text-sm">{book.due_date}</p>
         </div>
     )
 }
