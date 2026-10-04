@@ -1,3 +1,5 @@
+import UpdateDelete from "./UpdateDelete";
+
 export default function BookCard({book}: {book: any}) {
     const stillToRead = book.total_pages - book.current_page;
     const dueDate = new Date(book.due_date).getTime();
@@ -6,11 +8,13 @@ export default function BookCard({book}: {book: any}) {
     const todaysPages = Math.ceil(stillToRead / daysLeft);
 
     return(
-        <div className="bg-[#6F0F8C] w-50 h-60 rounded-lg shadow-md m-2 p-3">
-            <p className="text-lg">{book.title}</p>
-            <p>You're on page {book.current_page} / {book.total_pages}</p>
-            <p>Today you should read {todaysPages} pages</p>
-            <button className="bg-black rounded-lg p-1">Update/Delete</button>
+        <div className="flex flex-col items-center bg-[#6F0F8C] w-full md:w-60 md:h-55 rounded-2xl shadow-md mt-4 p-5">
+            <p className="text-xl font-bold mb-3">{book.title}</p>
+            <p>You're on page {book.current_page ? book.current_page : 0} / {book.total_pages}</p>
+            <p>Today you should read:</p>
+            <p className="font-bold mt-1"> {todaysPages} pages!</p>
+            <UpdateDelete
+            book={book} />
         </div>
     )
 }

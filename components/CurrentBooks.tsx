@@ -13,9 +13,8 @@ export default async function CurrentBooks() {
     }
 
     return(
-        <div>
-        <h3 className="text-lg text-black">Currently reading</h3>
-        <div className="grid grid-cols-3 gap-4 m-5">
+        <div className="md:flex flex-col items-center">
+        <div className="md:m-10">
             {books.map((book) => (
                 <BookCard key={book.id} book={book} />
             ))}
