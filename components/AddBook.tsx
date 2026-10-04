@@ -5,7 +5,7 @@ export default function AddBook() {
     return(
         <div>
         <button className="bg-black text-white p-2 rounded-lg">
-            Lisää kirja
+            Add a book
             </button>
         </div>
     )

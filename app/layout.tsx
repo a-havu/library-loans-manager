@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Kirjastomanageri <3",
+  title: "Library loans reading manager <3",
   description: "Manage your library loans",
 };
 
