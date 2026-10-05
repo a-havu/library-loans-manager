@@ -1,6 +1,5 @@
 import { NextResponse } from 'next/server';
 
-// POST /api/books - Add a new book
 export async function POST(request) {
   try {
     const data = await request.json();
@@ -13,10 +12,9 @@ export async function POST(request) {
       );
     }
 
-    // Insert into database
     const result = await db.query(
       'INSERT INTO books (title, total_pages, due_date) VALUES ($1, $2, $3, $4) RETURNING *',
-      [data.title, data.author, data.total_pages, data.isbn]
+      [data.title, data.total_pages, data.due_date, data.current_page]
     );
 
     return NextResponse.json(result.rows[0]);

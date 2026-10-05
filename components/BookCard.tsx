@@ -1,4 +1,5 @@
-import UpdateDelete from "./UpdateDelete";
+import UpdateBook from "./UpdateBook";
+import DeleteBook from "./DeleteBook"
 
 export default function BookCard({book}: {book: any}) {
     const stillToRead = book.total_pages - book.current_page;
@@ -12,8 +13,10 @@ export default function BookCard({book}: {book: any}) {
             <p className="text-md font-bold mb-3">{book.title}</p>
             <p className="text-sm">You're on page {book.current_page ? book.current_page : 0} / {book.total_pages}</p>
             <p className="text-sm">Today you should read:</p>
-            <p className="font-bold mt-1 text-sm"> {todaysPages} pages!</p>
-            <UpdateDelete
+            <p className="font-bold mt-1 text-sm"> {todaysPages} {todaysPages === 1 ? "page!" : "pages!"}</p>
+            <UpdateBook
+            book={book} />
+            <DeleteBook
             book={book} />
             <p className="text-sm">Library return date:</p> 
             <p className="text-sm">{book.due_date}</p>

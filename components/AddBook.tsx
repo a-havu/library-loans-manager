@@ -21,7 +21,7 @@ export default function AddBook() {
                         onClick={handleClose}
                     />
                     <div className="fixed inset-0 z-50 flex items-center justify-center shadow-lg">
-                        <BookForm onClose={handleClose} mode="add" book={null} />
+                        <BookForm onClose={handleClose} book={null} />
                     </div>
                 </>
             )}
