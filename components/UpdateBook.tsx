@@ -10,7 +10,7 @@ export default function UpdateBook({book}: {book: any}) {
 
     return(
         <div>
-            <button className="bg-black text-sm p-3 text-white rounded-xl mt-3" onClick={() => setShowForm(true)}>
+            <button className="bg-black text-sm p-2 text-white rounded-xl m-1" onClick={() => setShowForm(true)}>
                 Update
                 </button>
             {showForm && (
