@@ -16,7 +16,22 @@ export default function BookForm({ onClose, book }: {onClose: any, book: any}) {
     formState: { errors },
   } = useForm<FormInput>()
 
-  const onSubmit: SubmitHandler<FormInput> = (data) => console.log(data);
+    const router = useRouter();
+    const onSubmit = async (data: FormInput) => {
+      { try {
+          const res = await fetch("/api", {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        })
+
+        if (res.ok) {
+          router.refresh();
+        }
+      } catch(e) {
+          console.error(e)
+      }}
+    }
 
   return (
     <div className="bg-white p-6 rounded-2xl shadow-md my-4 max-w-md text-black">
@@ -108,6 +123,7 @@ export default function BookForm({ onClose, book }: {onClose: any, book: any}) {
         <div className="flex flex-row justify-center gap-5">
               <button
           type="submit"
+          onClick={(onClose)}
           className="bg-black text-white p-3 rounded-2xl md:font-bold"
         >
           {book ? "Update Book" : "Add Book"}

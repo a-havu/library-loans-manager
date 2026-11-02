@@ -1,0 +1,28 @@
+import { createClient } from '@sanity/client'
+import { NextResponse } from 'next/server'
+
+const client = createClient({
+  projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID,
+  dataset: 'production',
+  apiVersion: '2024-01-01',
+  token: process.env.SANITY_API_TOKEN,
+  useCdn: false,
+})
+
+export async function POST(req: Request) {
+    try {
+        const { title, totalPages, returnDate, currentPage } = await req.json()
+
+        await client.create({
+            _type: 'book',
+            title,
+            totalPages,
+            returnDate,
+            currentPage: currentPage || 0,
+        })
+        return NextResponse.json({ success: true })
+    } catch(e) {
+        console.error("API error: ", e)
+        return NextResponse.json({ success: false }, { status: 500 })
+    }
+}

@@ -9,7 +9,7 @@ export default async function CurrentBooks() {
         <div className="md:flex flex-col items-center">
         <div className="md:m-10">
             {books.map((book: any) => (
-                <BookCard key={book.id} book={book} />
+                <BookCard key={book._id} book={book} />
             ))}
         </div>
         </div>
