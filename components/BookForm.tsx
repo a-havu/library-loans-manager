@@ -34,10 +34,10 @@ export default function BookForm({ onClose, book }: {onClose: any, book: any}) {
     }
 
   return (
-    <div className="bg-white p-6 rounded-2xl shadow-md my-4 max-w-md text-black">
+    <div className="bg-[#A4A68F] p-6 rounded-2xl shadow-md my-4 max-w-md text-black text-sm w-70">
       <div className="flex flex-row justify-between mb-4">
-        <h2 className="text-2xl font-bold">{book ? "Update book" : "Add book"}</h2>
-      <button className="text-2xl" onClick={onClose}
+        <h2 className="text-lg font-bold">{book ? "Update book" : "Add book"}</h2>
+      <button className="text-lg" onClick={onClose}
         >X
         </button>
         </div>
@@ -54,7 +54,7 @@ export default function BookForm({ onClose, book }: {onClose: any, book: any}) {
             // onChange={(e) => {
             //   handleChange(e);
             // }}
-            className={`w-full border rounded-lg p-2 focus:ring-2 outline-none `}
+            className={`w-full border rounded-lg p-2 focus:ring-2 outline-none text-xs bg-[#E0E3C8]`}
             placeholder={book.currentPage ? book.currentPage : null}
             required
           />
@@ -75,7 +75,7 @@ export default function BookForm({ onClose, book }: {onClose: any, book: any}) {
             // onChange={(e) => {
             //   handleChange(e);
             // }}
-            className={`w-full border rounded-lg p-2 focus:ring-2 outline-none`}
+            className={`w-full border rounded-lg p-2 focus:ring-1 outline-none text-xs bg-[#E0E3C8]`}
             placeholder={book && book.title ? book.title.toString() : "Enter book title"}
             required={!book}
           />
@@ -94,7 +94,7 @@ export default function BookForm({ onClose, book }: {onClose: any, book: any}) {
             // onChange={(e) => {
             //   handleChange(e);
             // }}
-            className={`w-full border rounded-lg p-2 focus:ring-2 outline-none`}
+            className={`w-full border rounded-lg p-2 focus:ring-2 outline-none text-xs bg-[#E0E3C8]`}
             placeholder={book ? book.totalPages : "Number of pages"}
             min="1"
             required={!book}
@@ -114,7 +114,7 @@ export default function BookForm({ onClose, book }: {onClose: any, book: any}) {
             // onChange={(e) => {
             //   handleChange(e);
             // }}
-            className={`w-full border rounded-lg p-2 focus:ring-2 outline-none`}
+            className={`w-full border rounded-lg p-2 focus:ring-2 outline-none text-xs bg-[#E0E3C8]`}
             required={!book}
           />
         <p className="text-sm text-red-600 mt-1">{errors.returnDate?.message}</p>
@@ -124,7 +124,7 @@ export default function BookForm({ onClose, book }: {onClose: any, book: any}) {
               <button
           type="submit"
           onClick={(onClose)}
-          className="bg-black text-white p-3 rounded-2xl md:font-bold"
+          className="text-white p-3 rounded-2xl md:font-bold bg-[#40041B]"
         >
           {book ? "Update Book" : "Add Book"}
         </button>

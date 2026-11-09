@@ -1,10 +1,19 @@
 import CurrentBooks from "@/components/CurrentBooks"
 import AddBook from "@/components/AddBook"
+import Image from "next/image"
 
 export default function Home() {
   return(
-    <div className="flex flex-col items-center bg-[url/(lilac.jpg)] p-3 md:p-10">
-      <h1 className="text-2xl md:text-5xl text-black p-4">Library loans manager :)</h1>
+    <div className="flex flex-col items-center p-3 md:p-10">
+      <div className="fixed inset-0 -z-10 position-relative">
+      <Image 
+      src={"/floral.png"}
+      alt={"background"}
+      fill={true}
+      className="object-cover"
+      />
+      </div>
+      <h1 className="text-2xl md:text-5xl text-white p-4">Library loans manager :)</h1>
       <AddBook />
       <CurrentBooks />
     </div>

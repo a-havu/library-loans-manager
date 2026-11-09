@@ -12,19 +12,28 @@ export default function BookCard({book}: {book: any}) {
     const localTime = returnDateFin.toLocaleDateString("fi-FI");
 
     return(
-        <div className="flex flex-col items-center bg-[#6F0F8C] w-full md:w-60 md:h-55 rounded-2xl shadow-md mt-4 p-5">
-            <p className="text-md font-bold mb-3">{book.title}</p>
-            <p className="text-sm">You're on page {book.currentPage ? book.currentPage : 0} / {book.totalPages}</p>
-            <p className="text-sm">Today you should read:</p>
-            <p className="font-bold mt-1 text-sm"> {todaysPages} {todaysPages === 1 ? "page!" : "pages!"}</p>
-            <div className="flex">
+        <div className="flex flex-col items-center bg-[#40041B] w-70 md:w-60 md:h-55 rounded-2xl mt-4 p-3">
+            <div className="flex flex-row gap-2 justify-between">
+                <p className="text-sm font-bold">{book.title}</p>
+                <p className="text-sm">{book.currentPage ? book.currentPage : 0} / {book.totalPages}</p>
+            </div>
+            <div className="flex flex-row gap-2 m-1">
+                <p className="text-sm">Today's read:</p>
+                <p className="font-bold text-sm"> {todaysPages} {todaysPages === 1 ? "page" : "pages"} → p {book.currentPage + todaysPages}</p>
+            </div>
+            <div className="flex flex-row gap-1 m-1">
+                <p className="text-sm">Return date:</p>
+                { today > returnDate ?
+                <p className="text-sm font-bold text-red-500">{localTime}</p>
+                :
+                <p className="text-sm">{localTime}</p>}
+            </div>
+            <div className="flex mt-2">
             <UpdateBook
             book={book} />
             <DeleteBook
             book={book} />
             </div>
-            <p className="text-sm">Library return date:</p> 
-            <p className="text-sm">{localTime}</p>
         </div>
     )
 }
