@@ -2,7 +2,7 @@
 import { useForm, SubmitHandler } from "react-hook-form"
 import { useRouter } from "next/navigation";
 
-  interface FormInput {
+  interface IFormInput {
     title: string,
     totalPages: number,
     returnDate: Date,
@@ -14,19 +14,20 @@ export default function BookForm({ onClose, book }: {onClose: any, book: any}) {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm<FormInput>()
+  } = useForm<IFormInput>({ defaultValues: book ?? {} })
 
     const router = useRouter();
-    const onSubmit = async (data: FormInput) => {
+    const onSubmit = async (data: IFormInput) => {
       { try {
           const res = await fetch("/api", {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(data)
+          body: JSON.stringify({ ...data, id: book?.id })
         })
 
         if (res.ok) {
           router.refresh();
+          onClose();
         }
       } catch(e) {
           console.error(e)
@@ -106,7 +107,7 @@ export default function BookForm({ onClose, book }: {onClose: any, book: any}) {
           <label className="block text-sm font-medium mb-1">Return date</label>
           <input
            {...register("returnDate", {
-            required: "Return date is required",
+            required: true
           })}
             type="date"
             name="returnDate"
@@ -123,7 +124,6 @@ export default function BookForm({ onClose, book }: {onClose: any, book: any}) {
         <div className="flex flex-row justify-center gap-5">
               <button
           type="submit"
-          onClick={(onClose)}
           className="text-white p-3 rounded-2xl md:font-bold bg-[#40041B]"
         >
           {book ? "Update Book" : "Add Book"}
