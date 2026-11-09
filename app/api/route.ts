@@ -26,3 +26,21 @@ export async function POST(req: Request) {
         return NextResponse.json({ success: false }, { status: 500 })
     }
 }
+
+export async function PUT(req: Request) {
+    try {
+        const { _id, title, totalPages, returnDate, currentPage } = await req.json()
+
+        await client.patch(_id).set({
+            title,
+            totalPages,
+            returnDate,
+            currentPage,
+        }).commit();
+        console.log({ _id, title, totalPages, currentPage })
+        return NextResponse.json({ success: true })
+    } catch(e) {
+        console.error("API error: ", e)
+        return NextResponse.json({ success: false }, { status: 500 })
+    }
+}

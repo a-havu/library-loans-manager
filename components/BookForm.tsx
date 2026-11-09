@@ -1,5 +1,5 @@
 "use client";
-import { useForm, SubmitHandler } from "react-hook-form"
+import { useForm } from "react-hook-form"
 import { useRouter } from "next/navigation";
 
   interface IFormInput {
@@ -17,13 +17,18 @@ export default function BookForm({ onClose, book }: {onClose: any, book: any}) {
   } = useForm<IFormInput>({ defaultValues: book ?? {} })
 
     const router = useRouter();
+
     const onSubmit = async (data: IFormInput) => {
-      { try {
+      try {
           const res = await fetch("/api", {
-          method: 'POST',
+          method: book ? "PUT" : "POST",
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ ...data, id: book?.id })
-        })
+          body: JSON.stringify(
+            book
+            ? { ...data, _id: book._id }
+            : data
+          ),
+        });
 
         if (res.ok) {
           router.refresh();
@@ -31,7 +36,7 @@ export default function BookForm({ onClose, book }: {onClose: any, book: any}) {
         }
       } catch(e) {
           console.error(e)
-      }}
+      }
     }
 
   return (
@@ -50,11 +55,6 @@ export default function BookForm({ onClose, book }: {onClose: any, book: any}) {
         <input
         {...register("currentPage")}
             type="number"
-            name="currentPage"
-            // value={formData.currentPage}
-            // onChange={(e) => {
-            //   handleChange(e);
-            // }}
             className={`w-full border rounded-lg p-2 focus:ring-2 outline-none text-xs bg-[#E0E3C8]`}
             placeholder={book.currentPage ? book.currentPage : null}
             required
@@ -68,14 +68,9 @@ export default function BookForm({ onClose, book }: {onClose: any, book: any}) {
           <label className="block text-sm font-medium mb-1">Title</label>
           <input
           {...register("title", {
-            required: true,
+            required: "Title required",
           })}
             type="text"
-            name="title"
-            // value={formData.title}
-            // onChange={(e) => {
-            //   handleChange(e);
-            // }}
             className={`w-full border rounded-lg p-2 focus:ring-1 outline-none text-xs bg-[#E0E3C8]`}
             placeholder={book && book.title ? book.title.toString() : "Enter book title"}
             required={!book}
@@ -87,14 +82,9 @@ export default function BookForm({ onClose, book }: {onClose: any, book: any}) {
           <label className="block text-sm font-medium mb-1">Total Pages</label>
           <input
           {...register("totalPages", {
-            required: true,
+            required: "Total pages required",
           })}
             type="number"
-            name="totalPages"
-            // value={formData.totalPages}
-            // onChange={(e) => {
-            //   handleChange(e);
-            // }}
             className={`w-full border rounded-lg p-2 focus:ring-2 outline-none text-xs bg-[#E0E3C8]`}
             placeholder={book ? book.totalPages : "Number of pages"}
             min="1"
@@ -107,14 +97,9 @@ export default function BookForm({ onClose, book }: {onClose: any, book: any}) {
           <label className="block text-sm font-medium mb-1">Return date</label>
           <input
            {...register("returnDate", {
-            required: true
+            required: "Return date required"
           })}
             type="date"
-            name="returnDate"
-            // value={formData.returnDate}
-            // onChange={(e) => {
-            //   handleChange(e);
-            // }}
             className={`w-full border rounded-lg p-2 focus:ring-2 outline-none text-xs bg-[#E0E3C8]`}
             required={!book}
           />

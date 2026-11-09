@@ -12,14 +12,14 @@ export default function BookCard({book}: {book: any}) {
     const localTime = returnDateFin.toLocaleDateString("fi-FI");
 
     return(
-        <div className="flex flex-col items-center bg-[#40041B] w-70 md:w-60 md:h-55 rounded-2xl mt-4 p-3">
+        <div className="flex flex-col items-center bg-[#40041B] w-70 rounded-2xl mt-4 p-3">
             <div className="flex flex-row gap-2 justify-between">
                 <p className="text-sm font-bold">{book.title}</p>
                 <p className="text-sm">{book.currentPage ? book.currentPage : 0} / {book.totalPages}</p>
             </div>
             <div className="flex flex-row gap-2 m-1">
                 <p className="text-sm">Today's read:</p>
-                <p className="font-bold text-sm"> {todaysPages} {todaysPages === 1 ? "page" : "pages"} → p {book.currentPage + todaysPages}</p>
+                <p className="font-bold text-sm"> {todaysPages} {todaysPages === 1 ? "page" : "pages"} → p {+book.currentPage + todaysPages}</p>
             </div>
             <div className="flex flex-row gap-1 m-1">
                 <p className="text-sm">Return date:</p>
