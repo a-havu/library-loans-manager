@@ -48,7 +48,6 @@ export async function DELETE(req: Request) {
     try {
         const {_id } = await req.json()
         await client.delete(_id)
-        console.log("POOOOIIIISSSS")
         return NextResponse.json({ success: true })
     } catch(e) {
         console.error("API error: ", e)

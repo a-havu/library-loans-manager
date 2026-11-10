@@ -20,7 +20,7 @@ export default function DeleteBook({book}: {book : any}) {
 
     return(
         <div>
-            <button className="bg-gray-800 rounded-xl p-2 text-sm m-1" onClick={() => setShowModal(true)}>
+            <button className="font-bold bg-[#A46D76] rounded-2xl p-2 text-sm text-black m-1" onClick={() => setShowModal(true)}>
                 Delete
             </button>
             <ConfirmationModal 
