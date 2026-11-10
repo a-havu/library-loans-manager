@@ -40,7 +40,8 @@ export default function BookForm({ onClose, book }: {onClose: any, book: any}) {
     }
 
   return (
-    <div className="bg-[#A4A68F] p-6 rounded-2xl shadow-md my-4 max-w-md text-black text-sm w-70">
+    <div className="fixed inset-0 bg-black/50 flex items-center justify-center">
+    <div className="bg-[#A4A68F] p-6 rounded-2xl shadow-md my-4 text-black text-sm w-70">
       <div className="flex flex-row justify-between mb-4">
         <h2 className="text-lg font-bold">{book ? "Update book" : "Add book"}</h2>
       <button className="text-lg" onClick={onClose}
@@ -48,7 +49,7 @@ export default function BookForm({ onClose, book }: {onClose: any, book: any}) {
         </button>
         </div>
       
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 w-full md:w-100">
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 w-full">
           {book ?
           <div>
         <label className="block text-sm font-medium mb-1">Current page</label>
@@ -115,6 +116,7 @@ export default function BookForm({ onClose, book }: {onClose: any, book: any}) {
         </button>
         </div>
       </form>
+    </div>
     </div>
   );
 }

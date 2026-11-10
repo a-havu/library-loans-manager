@@ -37,7 +37,18 @@ export async function PUT(req: Request) {
             returnDate,
             currentPage,
         }).commit();
-        console.log({ _id, title, totalPages, currentPage })
+        return NextResponse.json({ success: true })
+    } catch(e) {
+        console.error("API error: ", e)
+        return NextResponse.json({ success: false }, { status: 500 })
+    }
+}
+
+export async function DELETE(req: Request) {
+    try {
+        const {_id } = await req.json()
+        await client.delete(_id)
+        console.log("POOOOIIIISSSS")
         return NextResponse.json({ success: true })
     } catch(e) {
         console.error("API error: ", e)

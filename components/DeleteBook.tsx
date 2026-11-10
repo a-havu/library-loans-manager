@@ -2,14 +2,20 @@
 
 import { useState } from 'react';
 import ConfirmationModal from './ConfirmationModal';
+import { useRouter } from 'next/navigation';
 
 export default function DeleteBook({book}: {book : any}) {
     const [showModal, setShowModal] = useState(false);
-    const [isDeleting, setIsDeleting] = useState(false);
+    const router = useRouter();
 
     const handleDelete = async () => {
-        setIsDeleting(true);
-        await fetch(book, {method: "DELETE"});
+        const res = await fetch("/api", {
+          method: "DELETE",
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ _id: book._id }),
+        });
+        setShowModal(false);
+        router.refresh();
     }
 
     return(
@@ -19,7 +25,7 @@ export default function DeleteBook({book}: {book : any}) {
             </button>
             <ConfirmationModal 
             isOpen={showModal}
-            message="Delete project?"
+            message="Delete book?"
             onConfirm={handleDelete}
             onCancel={() => setShowModal(false)}
             />
