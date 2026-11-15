@@ -7,13 +7,13 @@ export default function Home() {
     <div className="flex flex-col items-center p-3 md:p-10">
       <div className="fixed inset-0 -z-10 position-relative">
       <Image 
-      src={"/scritch.jpg"}
+      src={"/page.jpg"}
       alt={"background"}
       fill={true}
       className="object-cover"
       />
       </div>
-      <h1 className="text-2xl md:text-5xl text-white p-4">Library loans manager :)</h1>
+      <h1 className="text-2xl md:text-5xl text-[#40041B] p-4">Library loans manager :)</h1>
       <AddBook />
       <CurrentBooks />
     </div>
