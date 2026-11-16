@@ -1,4 +1,5 @@
 import { createClient } from '@sanity/client'
+import { revalidatePath } from 'next/cache'
 import { NextResponse } from 'next/server'
 
 const client = createClient({
@@ -20,6 +21,7 @@ export async function POST(req: Request) {
             returnDate,
             currentPage: currentPage || 0,
         })
+        revalidatePath('/')
         return NextResponse.json({ success: true })
     } catch(e) {
         console.error("API error: ", e)
@@ -37,6 +39,7 @@ export async function PUT(req: Request) {
             returnDate,
             currentPage,
         }).commit();
+        revalidatePath('/')
         return NextResponse.json({ success: true })
     } catch(e) {
         console.error("API error: ", e)
@@ -48,6 +51,7 @@ export async function DELETE(req: Request) {
     try {
         const {_id } = await req.json()
         await client.delete(_id)
+        revalidatePath('/')
         return NextResponse.json({ success: true })
     } catch(e) {
         console.error("API error: ", e)
