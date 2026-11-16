@@ -10,9 +10,12 @@ export default function BookCard({book}: {book: any}) {
 
     const returnDateFin = new Date(book.returnDate);
     const localTime = returnDateFin.toLocaleDateString("fi-FI");
+
+    const updated = new Date(book._updatedAt).getDate();
+    const now = new Date().getDate();
     
     return(
-        <div className="flex flex-col items-center bg-[#40041B] w-70 rounded-2xl mt-4 p-3">
+        <div className="flex flex-col items-center { updated === now ? bg-black : bg-[#40041B] } w-70 rounded-2xl mt-4 p-3">
             <div className="flex flex-row gap-2 justify-between">
                 <p className="text-sm font-bold">{book.title}</p>
                 <p className="text-sm">{book.currentPage ? book.currentPage : 0} / {book.totalPages}</p>
