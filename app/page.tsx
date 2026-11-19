@@ -13,7 +13,7 @@ export default function Home() {
       className="object-cover"
       />
       </div>
-      <h1 className="text-2xl md:text-5xl font-bold text-[#40041B]">Library loans manager :)</h1>
+      <h1 className="text-2xl md:text-5xl font-bold text-[#40041B] mt-4">Library loans manager :)</h1>
       <AddBook />
       <CurrentBooks />
     </div>
