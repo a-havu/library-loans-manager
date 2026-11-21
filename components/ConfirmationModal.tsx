@@ -20,8 +20,8 @@ export default function ConfirmationModal({
             <div className="bg-[#a46d76] rounded-xl p-4">
            <h2 className="text-sm m-2 text-black font-bold">{message}</h2>
            <div className="flex flex-row">
-           <button className="bg-[#730D1E] text-xs rounded-xl p-2 m-1" onClick={onConfirm}>Yes, delete</button>
-           <button className="bg-[#222823] text-xs rounded-xl p-2 m-1" onClick={onCancel}>Cancel</button>
+           <button className="bg-[#750416] text-xs text-white rounded-xl p-2 m-1" onClick={onConfirm}>Yes, delete</button>
+           <button className="bg-[#292923] text-xs text-white rounded-xl p-2 m-1" onClick={onCancel}>Cancel</button>
            </div>
            </div>
         </div>
