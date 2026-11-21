@@ -1,6 +1,7 @@
 "use client";
 import { useForm } from "react-hook-form"
 import { useRouter } from "next/navigation";
+import { kMaxLength } from "buffer";
 
   interface IFormInput {
     title: string,
@@ -54,13 +55,17 @@ export default function BookForm({ onClose, book }: {onClose: any, book: any}) {
           <div>
         <label className="block text-sm font-medium mb-1">Current page</label>
         <input
-        {...register("currentPage")}
-            type="number"
-            className={`w-full border rounded-lg p-2 focus:ring-2 outline-none text-xs bg-[#E0E3C8]`}
-            placeholder={book.currentPage ? book.currentPage : null}
-            required
+        type="number"
+        className={`w-full border rounded-lg p-2 focus:ring-2 outline-none text-xs bg-[#E0E3C8]`}
+        placeholder={book.currentPage ? book.currentPage : null}
+        required
+        {...register("currentPage", {
+          validate: (value) => {
+            return value >= book.currentPage || "Can't go back in pages!"
+          },
+        })}
           />
-            <p className="text-sm text-red-600 mt-1">{errors.currentPage?.message}</p>
+            <p className="text-xs text-red-800 mt-1">{errors.currentPage?.message}</p>
       </div>
       : null 
       }
@@ -73,10 +78,10 @@ export default function BookForm({ onClose, book }: {onClose: any, book: any}) {
           })}
             type="text"
             className={`w-full border rounded-lg p-2 focus:ring-1 outline-none text-xs bg-[#E0E3C8]`}
-            placeholder={book && book.title ? book.title.toString() : "Enter book title"}
+            placeholder={book && book.title ? book.title.toString() : "Adventures of Laila the Great"}
             required={!book}
           />
-          <p className="text-sm text-red-600 mt-1">{errors.title?.message}</p>
+          <p className="text-xs text-red-800 mt-1">{errors.title?.message}</p>
         </div>
 
         <div>
@@ -84,27 +89,35 @@ export default function BookForm({ onClose, book }: {onClose: any, book: any}) {
           <input
           {...register("totalPages", {
             required: "Total pages required",
+            max: {
+              value: 7000,
+              message: "Are you seriously reading a book that long...?"
+            }
           })}
             type="number"
             className={`w-full border rounded-lg p-2 focus:ring-2 outline-none text-xs bg-[#E0E3C8]`}
-            placeholder={book ? book.totalPages : "Number of pages"}
+            placeholder={book ? book.totalPages : "1234"}
             min="1"
             required={!book}
           />
-        <p className="text-sm text-red-600 mt-1">{errors.totalPages?.message}</p>
+        <p className="text-xs text-red-800 mt-1">{errors.totalPages?.message}</p>
         </div>
 
         <div>
           <label className="block text-sm font-medium mb-1">Return date</label>
           <input
            {...register("returnDate", {
-            required: "Return date required"
+            required: "Return date required",
+            validate: (value) => {
+              const today = new Date();
+              return value >= today || "Return date can't be in the past";
+            },
           })}
             type="date"
             className={`w-full border rounded-lg p-2 focus:ring-2 outline-none text-xs bg-[#E0E3C8]`}
             required={!book}
           />
-        <p className="text-sm text-red-600 mt-1">{errors.returnDate?.message}</p>
+        <p className="text-xs text-red-800 mt-1">{errors.returnDate?.message}</p>
         </div>
 
         <div className="flex flex-row justify-center gap-5">
