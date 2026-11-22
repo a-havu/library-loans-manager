@@ -4,7 +4,7 @@ import Image from "next/image"
 
 export default function Home() {
   return(
-    <div className="flex flex-col items-center md:p-10">
+    <div className="font-montserrat flex flex-col items-center md:p-10">
       <div className="fixed inset-0 -z-10 position-relative">
       <Image 
       src={"/page.jpg"}

@@ -32,7 +32,7 @@ export default function BookCard({book}: {book: any}) {
     const returnDate = new Date(book.returnDate).getTime();
     const today = now.getTime();
     const daysLeft = Math.max(1, Math.ceil((returnDate - today) / (1000 * 60 * 60 * 24)));
-    const todaysPages = Math.ceil(stillToRead / daysLeft);
+    book.todaysPages = Math.ceil(stillToRead / daysLeft);
 
     const returnDateFin = new Date(book.returnDate);
     const localTime = returnDateFin.toLocaleDateString("fi-FI");
@@ -44,7 +44,7 @@ export default function BookCard({book}: {book: any}) {
                 <p className="text-xs text-white">{book.currentPage ? book.currentPage : 0} / {book.totalPages}</p>
             </div>
             <div className="flex flex-col items-center">
-                <p className="text-md text-white m-1"> {todaysPages} {todaysPages === 1 ? "page" : "pages"} ➔ p {+book.currentPage + todaysPages}</p>
+                <p className="text-md text-white m-1"> {book.todaysPages} {book.todaysPages === 1 ? "page" : "pages"} ➔ p {+book.currentPage + +book.todaysPages}</p>
             <div className="flex flex-row gap-1 m-1">
                 <p className="text-sm text-white opacity-60">Return date:</p>
                 { today > returnDate ?

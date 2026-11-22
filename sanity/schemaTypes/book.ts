@@ -5,5 +5,6 @@ export const book = {
         { name: 'totalPages', title: 'Total Pages', type: 'number' },
         { name: 'returnDate', title: 'Return Date', type: 'date' },
         { name: 'currentPage', title: 'Current page', type: 'number' },
+        { name: 'todaysPages', title: 'Today pages', type: 'number' },
     ]
 }

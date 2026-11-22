@@ -12,7 +12,7 @@ const client = createClient({
 
 export async function POST(req: Request) {
     try {
-        const { title, totalPages, returnDate, currentPage } = await req.json()
+        const { title, totalPages, returnDate, currentPage, todaysPages } = await req.json()
 
         await client.create({
             _type: 'book',
@@ -20,6 +20,7 @@ export async function POST(req: Request) {
             totalPages,
             returnDate,
             currentPage: currentPage || 0,
+            todaysPages: todaysPages || 0,
         })
         revalidatePath('/')
         return NextResponse.json({ success: true })
@@ -31,13 +32,14 @@ export async function POST(req: Request) {
 
 export async function PUT(req: Request) {
     try {
-        const { _id, title, totalPages, returnDate, currentPage } = await req.json()
+        const { _id, title, totalPages, returnDate, currentPage, todaysPages } = await req.json()
 
         await client.patch(_id).set({
             title,
             totalPages,
             returnDate,
             currentPage,
+            todaysPages,
         }).commit();
         revalidatePath('/')
         return NextResponse.json({ success: true })
