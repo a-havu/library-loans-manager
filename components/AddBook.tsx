@@ -11,7 +11,7 @@ export default function AddBook() {
 
     return(
         <div>
-        <button className="text-sm text-black bg-[#696E44] font-bold p-4 rounded-2xl mt-4" onClick={() => setShowForm(true)}>
+        <button className="text-sm border border-2 border-[#40041B] text-black bg-[#696E44] font-bold p-4 rounded-2xl mt-4" onClick={() => setShowForm(true)}>
             Add book
             </button>
             {showForm && (

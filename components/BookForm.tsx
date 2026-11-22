@@ -60,9 +60,14 @@ export default function BookForm({ onClose, book }: {onClose: any, book: any}) {
         placeholder={book.currentPage ? book.currentPage : null}
         required
         {...register("currentPage", {
-          validate: (value) => {
-            return value >= book.currentPage || "Can't go back in pages!"
+          min: {
+            value: book.currentPage,
+            message: "Can't go back in pages!"
           },
+          max: {
+            value: book.totalPages,
+            message: "Can't go over total pages!"
+          }
         })}
           />
             <p className="text-xs text-red-800 mt-1">{errors.currentPage?.message}</p>
@@ -106,16 +111,18 @@ export default function BookForm({ onClose, book }: {onClose: any, book: any}) {
         <div>
           <label className="block text-sm font-medium mb-1">Return date</label>
           <input
+            type="date"
+            className={`w-full border rounded-lg p-2 focus:ring-2 outline-none text-xs bg-[#E0E3C8]`}
+            required={!book}
            {...register("returnDate", {
             required: "Return date required",
             validate: (value) => {
               const today = new Date();
-              return value >= today || "Return date can't be in the past";
+              today.setHours(0, 0, 0, 0);
+              const picked = new Date(value + "T00:00:00");
+              return picked >= today || "Return date can't be in the past";
             },
           })}
-            type="date"
-            className={`w-full border rounded-lg p-2 focus:ring-2 outline-none text-xs bg-[#E0E3C8]`}
-            required={!book}
           />
         <p className="text-xs text-red-800 mt-1">{errors.returnDate?.message}</p>
         </div>

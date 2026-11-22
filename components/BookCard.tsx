@@ -38,9 +38,9 @@ export default function BookCard({book}: {book: any}) {
     const localTime = returnDateFin.toLocaleDateString("fi-FI");
     
     return(
-        <div className="flex flex-col relative bg-[#40041B] w-70 rounded-2xl m-4 p-3">
+        <div className="flex flex-col border border-black border-2 relative bg-[#40041B] w-70 rounded-2xl m-4 p-3">
             <div className="flex flex-row gap-2 justify-between">
-                <p className="text-sm text-[#E3E291] font-bold leading-none m-1 w-40">{book.title}</p>
+                <p className="text-md text-[#E3E291] font-bold leading-none m-2 w-40">{book.title}</p>
                 <p className="text-xs text-white">{book.currentPage ? book.currentPage : 0} / {book.totalPages}</p>
             </div>
             <div className="flex flex-col items-center">
