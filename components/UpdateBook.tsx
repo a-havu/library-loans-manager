@@ -1,11 +1,14 @@
 'use client'
 import { useState } from 'react';
 import BookForm from './BookForm';
+import { useRouter } from 'next/navigation';
 
 export default function UpdateBook({book}: {book: any}) {
     const [showForm, setShowForm] = useState(false);
+    const router = useRouter();
     const handleClose = () => {
         setShowForm(false);
+        router.refresh();
     };
 
     return(

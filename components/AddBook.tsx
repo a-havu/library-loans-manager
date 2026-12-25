@@ -2,11 +2,14 @@
 
 import BookForm from './BookForm'
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 
 export default function AddBook() {
     const [showForm, setShowForm] = useState(false);
+    const router = useRouter();
     const handleClose = () => {
         setShowForm(false);
+        router.refresh();
     };
 
     return(

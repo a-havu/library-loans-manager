@@ -25,7 +25,7 @@ export default function DeleteBook({book}: {book : any}) {
             </button>
             <ConfirmationModal 
             isOpen={showModal}
-            message="Delete book?"
+            message={`Delete "${book.title}"?`}
             onConfirm={handleDelete}
             onCancel={() => setShowModal(false)}
             />
