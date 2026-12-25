@@ -2,6 +2,8 @@ import CurrentBooks from "@/components/CurrentBooks"
 import AddBook from "@/components/AddBook"
 import Image from "next/image"
 
+export const dynamic = 'force-dynamic';
+
 export default function Home() {
   return(
     <div className="font-montserrat flex flex-col items-center md:p-10">
